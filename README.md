@@ -32,3 +32,21 @@ mkdir build
 cd build
 cmake ..
 make
+
+2. Load the Firmware
+Hold down the BOOTSEL button on your Raspberry Pi Pico 2 while plugging it into your host machine.
+
+The device will mount as a mass storage volume named RP3-BOOT.
+
+Locate the compiled morseCode.uf2 file inside your local build/ directory and drag-and-drop it directly onto the mounted volume.
+
+The board will automatically reboot and initialize the application.
+
+Note: A deliberate 10-second boot-delay is programmed into initialization to allow the host operating system's serial monitor sufficient time to enumerate and attach to the COM port.
+
+🔮 Future Roadmap: Version 2.0
+The next phase of this project will transition the architecture into a completely standalone physical consumer device by removing dependence on a host laptop terminal:
+
+Input Interface: Integrating a hardware push-button interface utilizing an optimized timing algorithm and software debouncing routines to capture human-entered Morse code.
+
+Output Interface: Interfacing a 128x64 SSD1306 OLED display using the I2C Serial Communication Protocol to translate physical taps back into clear text on an external screen.
