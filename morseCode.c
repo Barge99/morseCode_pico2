@@ -4,7 +4,7 @@ Version: 1.0
 
 Email: rjtremblayswork@gmail.com
 Github: https://github.com/Barge99
-LinkedIn: https://www.linkedin.com/in/r-j-tremblay-a9b325359/ 
+LinkedIn: https://www.linkedin.com/in/richard-tremblay-a9b325359/
 */
 
 #include <stdio.h>
@@ -80,6 +80,7 @@ void input() {
     while(incoming != '\r') {
 
     incoming = getchar_timeout_us(0); //Uses 0ms cycles using getchar_timeout_us() function to check for input if none(-1) is recieved loop repeats and 0ms cycle restarts.//
+    
     c = (char)getchar();
 
     if(incoming == -1) {
@@ -103,8 +104,15 @@ void input() {
             }
         }
     }
-    message[indexing] = c;
-    indexing++;
+
+    if(indexing < 199) { // Restricts user from entering message longer than buffer allows
+        message[indexing] = c;
+        indexing++;
+    } else {
+        puts("You have hit the 200 character limit\nTransmitting message...\n");
+        return;
+    }
+    
     }
                         }
 
@@ -112,7 +120,10 @@ void translate() {
     indexing = 0;
 
     while(message[indexing] != '\0') { //Uses nested while loops to iterate through each element of the message array while using the morse code lookup table to translate into dots, dashes, or spaces using the appropriate function.//
-        
+        if(( message[indexing] >= 'A' && message[indexing] <= 'Z') || (message[indexing] >= '0' && message[indexing] <= '9') || (message[indexing] >= 'a' && message[indexing] <= 'z')) { // Check to make sure only aplpha numeric characters are translated
+            indexing++;
+            continue;
+        }
         if(message[indexing] == ' ') {
                 space();
                 indexing++;
